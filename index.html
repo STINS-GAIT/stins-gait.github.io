@@ -2,25 +2,24 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <!-- Meta tags for social media banners, these should be filled in appropriatly as they are your "business card" -->
-  <!-- Replace the content tag with appropriate information -->
-  <meta name="description" content="DESCRIPTION META TAG">
-  <meta property="og:title" content="SOCIAL MEDIA TITLE TAG"/>
-  <meta property="og:description" content="SOCIAL MEDIA DESCRIPTION TAG TAG"/>
-  <meta property="og:url" content="https://stins-gait.github.io/"/>
-  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X630-->
-  <meta property="og:image" content="static/image/your_banner_image.png" />
-  <meta property="og:image:width" content="1200"/>
-  <meta property="og:image:height" content="630"/>
-
-
-  <meta name="twitter:title" content="TWITTER BANNER TITLE META TAG">
-  <meta name="twitter:description" content="TWITTER BANNER DESCRIPTION META TAG">
-  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X600-->
-  <meta name="twitter:image" content="static/images/your_twitter_banner_image.png">
+  <meta name="description" content="STINS: Structured Action Priors for Symmetry-Aware Reinforcement Learning in Legged Locomotion. Accepted at AAAI 2027.">
+  <meta property="og:title" content="STINS: Structured Action Priors for Symmetry-Aware Reinforcement Learning in Legged Locomotion">
+  <meta property="og:description" content="AAAI 2027 · Paper and real-world experiments with quadruped and humanoid robots.">
+  <meta property="og:url" content="https://stins-gait.github.io/">
+  <meta property="og:image" content="https://stins-gait.github.io/static/images/framework.png">
   <meta name="twitter:card" content="summary_large_image">
-  <!-- Keywords for your paper to be indexed by-->
-  <meta name="keywords" content="KEYWORDS SHOULD BE PLACED HERE">
+  <meta name="citation_title" content="STINS: Structured Action Priors for Symmetry-Aware Reinforcement Learning in Legged Locomotion">
+  <meta name="citation_author" content="Haodi Zhang">
+  <meta name="citation_author" content="Peng Liu">
+  <meta name="citation_author" content="Yuzhe Shi">
+  <meta name="citation_author" content="Jinya Su">
+  <meta name="citation_author" content="Wenhan Huang">
+  <meta name="citation_author" content="Xiang Li">
+  <meta name="citation_author" content="Zhongguo Li">
+  <meta name="citation_author" content="Shihua Li">
+  <meta name="citation_author" content="Wen-Hua Chen">
+  <meta name="citation_conference_title" content="AAAI Conference on Artificial Intelligence">
+  <meta name="citation_publication_date" content="2027">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
 
@@ -75,69 +74,152 @@
     font-style: italic;
     
   }
-  .submission-note {
-  margin-top: 0.8rem;
-  font-size: 1.3rem;
-  font-weight: 500;
-  color: #555;
-  text-align: center;
-}
 
+  .paper-heading {
+    --ink: #182a3d;
+    --accent: #155f86;
+    max-width: 1160px;
+    padding: clamp(2rem, 4vw, 3.6rem) 1.25rem 1.6rem;
+    margin: auto;
+    color: var(--ink);
+    text-align: center;
+  }
+  .venue {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .9rem;
+    color: var(--accent);
+    font: 700 .95rem/1.5 Arial, sans-serif;
+    letter-spacing: .13em;
+  }
+  .venue::before, .venue::after {
+    content: "";
+    width: 2.6rem;
+    height: 1px;
+    background: #93b5c7;
+  }
+  .paper-heading .publication-title {
+    margin: 1rem auto 1.3rem;
+    font-size: clamp(1.9rem, 3.65vw, 2.9rem);
+    font-weight: bold;
+    letter-spacing: -.025em;
+    line-height: 1.12;
+    text-wrap: balance;
+    color: var(--ink);
+  }
+  .paper-heading .publication-title span, .paper-heading sup { color: var(--accent); }
+  .paper-heading sup {
+    font: 600 .62em/0 Arial, sans-serif;
+    margin-left: .12em;
+  }
+  .paper-heading .publication-authors {
+    font-size: clamp(1.16rem, 2vw, 1.55rem);
+    line-height: 1.55;
+    text-wrap: balance;
+  }
+  .author-block { margin: 0 .19em; }
+  .institutions {
+    max-width: 970px;
+    margin: .85rem auto 0;
+    font-size: 1.14rem;
+    color: #394d5d;
+    line-height: 1.55;
+    text-wrap: balance;
+  }
+  .institutions span { display: inline-block; margin: 0 .45em; }
+  .institutions sup { margin-right: .25em; }
+  .author-notes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: .4rem 1.25rem;
+    margin-top: .6rem;
+    color: #536676;
+    font: .88rem/1.55 Arial, sans-serif;
+  }
+  .author-notes summary { cursor: pointer; color: var(--accent); }
+  .author-notes details[open] { width: 100%; }
+  .author-notes ol {
+    max-width: 860px;
+    margin: .8rem auto;
+    padding-left: 1.6rem;
+    text-align: left;
+  }
+  .author-notes li + li { margin-top: .45rem; }
+  .publication-links { display: flex; justify-content: center; gap: .8rem; margin-top: 1.35rem; }
+  .publication-links .button {
+    min-width: 7.6rem;
+    height: 2.75rem;
+    font: 600 1rem Arial, sans-serif;
+    color: white;
+    background: var(--ink);
+    border: none;
+  }
+  .publication-links a.button:hover, .publication-links a.button:focus { background: var(--accent); color: white; }
+  .publication-links .button[disabled] { opacity: 1; color: #596a79; background: #eaf0f4; }
+  #BibTeX pre { white-space: pre-wrap; overflow-wrap: anywhere; text-align: left; line-height: 1.6; }
+  #BibTeX .citation-label { color: #536676; font: normal .95rem Arial, sans-serif; }
+  @media (max-width: 768px) {
+    .paper-heading { padding-inline: 1rem; }
+    .institutions { font-size: 1rem; }
+    .institutions span { display: block; margin: 0; }
+    .author-notes { font-size: .81rem; gap: .4rem .8rem; }
+    .hero.is-small .title.is-2 { font-size: 1.7rem; }
+    .hero.is-small p.has-text-left { font-size: 1.15rem !important; }
+    .hero.is-small:not(:has(.paper-figure)) { padding-inline: 1rem; }
+    #BibTeX { padding: 2rem 1rem; }
+    #BibTeX pre { padding: 1rem; font-size: .8rem; }
+  }
 </style>
 
-  <section class="hero">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
+<header class="paper-heading">
+  <p class="venue">AAAI 2027</p>
+  <h1 class="title publication-title"><span>STINS:</span> Structured Action Priors for <span style="white-space: nowrap; color: inherit">Symmetry-Aware</span> Reinforcement Learning in Legged Locomotion</h1>
+  <p class="publication-authors">
+    <span class="author-block">Haodi Zhang<sup>1,2</sup>,</span>
+    <span class="author-block">Peng Liu<sup>1,3</sup>,</span>
+    <span class="author-block">Yuzhe Shi<sup>1</sup>,</span>
+    <span class="author-block">Jinya Su<sup>1*</sup>,</span>
+    <span class="author-block">Wenhan Huang<sup>4</sup>,</span>
+    <span class="author-block">Xiang Li<sup>4</sup>,</span>
+    <span class="author-block">Zhongguo Li<sup>1</sup>,</span>
+    <span class="author-block">Shihua Li<sup>1</sup>,</span>
+    <span class="author-block">Wen-Hua Chen<sup>2</sup></span>
 
-          <!-- Title -->
-          <h1 class="title is-1 publication-title">
-            STINS: Structured Action Priors for Symmetry-Aware Reinforcement Learning in Legged Locomotion
-          </h1>
-
-          <!-- Submission note -->
-          <p class="submission-note">
-            * All author information is removed due to review policy reasons
-          </p>
-
-          <!-- Anonymous review note
-          <p class="review-note">
-            * All author information is removed due to review policy reasons
-          </p> -->
-<!-- 
-
-          <div class="publication-links">
-            <span class="link-block">
-              <a href="#" class="external-link button is-normal is-rounded is-dark">
-                <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                <span>Arxiv</span>
-              </a>
-            </span>
-
-            <span class="link-block">
-              <a class="external-link button is-normal is-rounded is-dark
-                        has-tooltip-bottom"
-                title="The code will be released upon acceptance of the paper.">
-                <span class="icon">
-                  <i class="fab fa-github"></i>
-                </span>
-                <span>Code</span>
-              </a>
-            </span>
-          </div> -->
-
-        </div>
-
-        </div>
-      </div>
-    </div>
+  </p>
+  <p class="institutions">
+    <span><sup>1</sup>Southeast University</span>
+    <span><sup>2</sup>The Hong Kong Polytechnic University</span>
+    <span><sup>3</sup>University College London</span>
+    <span><sup>4</sup>TrueJing Intelligent Technology Co., Ltd.</span>
+  </p>
+  <div class="author-notes">
+    <span>* Corresponding author</span>
+    <details>
+      <summary>Full affiliations</summary>
+      <ol>
+        <li>School of Automation, Key Laboratory of Measurement and Control of CSE, Ministry of Education, Institute of Intelligent Unmanned Systems, Southeast University, Nanjing 210096, China</li>
+        <li>Department of Aeronautical and Aviation Engineering, and UM-PolyU Joint Research Centre for Robotics and Embodied Intelligence, The Hong Kong Polytechnic University, Hong Kong SAR, China.</li>
+        <li>Department of Computer Science, University College London, WC1E 6BT London, U.K.</li>
+        <li>TrueJing Intelligent Technology Co., Ltd., Nanjing, 210092, China.</li>
+      </ol>
+    </details>
   </div>
-</section>
+  <div class="publication-links">
+    <a class="button is-rounded" href="https://drive.google.com/file/d/1EP9a_61cm2nFw_W4rBrNY2QWzAOCt7aw/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+      <span class="icon" aria-hidden="true"><i class="fas fa-file-pdf"></i></span>
+      <span>Paper</span>
+    </a>
+    <button class="button is-rounded" type="button" disabled title="Code coming soon" aria-label="Code (coming soon)">
+      <span class="icon" aria-hidden="true"><i class="fab fa-github"></i></span>
+      <span>Code</span>
+    </button>
+  </div>
+</header>
 
-  
-<!-- Image carousel -->
-<section class="hero is-small" style="margin-top: 3rem;">
+<section class="hero is-small">
   <div class="hero-body">
     <div class="container">
       <!-- <div id="results-carousel" class="carousel results-carousel"> -->
@@ -226,25 +308,18 @@ the yellow trajectory denotes backward traversal. In contrast, the other baselin
 </style>
 
 
-<!--BibTex citation -->
-  <section class="section" id="BibTeX">
-    <div class="container is-max-desktop content">
-      <h2 class="title">BibTeX</h2>
-      <pre><code> 
-        <!-- @article{zhang2026Fast,
-          title={Fast Integrated Planning and Control under Non-negligible Uncertainties},
-          author={Haodi Zhang, Jiaheng Lu, Jinya Su, Shihua Li and Wen-Hua Chen},
-          journal={arxiv},
-          year={2026},
-          volume={1},
-          number={1},
-          pages={1-10},
-        } -->
-      </code></pre>
-    </div>
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX <span class="citation-label">(provisional)</span></h2>
+    <pre><code>@inproceedings{zhang2027stins,
+  title     = {{STINS}: Structured Action Priors for Symmetry-Aware Reinforcement Learning in Legged Locomotion},
+  author    = {Zhang, Haodi and Liu, Peng and Shi, Yuzhe and Su, Jinya and
+               Huang, Wenhan and Li, Xiang and Li, Zhongguo and Li, Shihua and Chen, Wen-Hua},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}</code></pre>
+  </div>
 </section>
-<!--End BibTex citation -->
-
 
   <footer class="footer">
   <div class="container">
